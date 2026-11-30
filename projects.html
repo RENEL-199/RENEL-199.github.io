@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 
@@ -172,6 +171,98 @@
             line-height: 2;
         }
 
+
+        .qr-btn {
+            flex: 0 0 48px;
+            width: 48px;
+            min-height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            border: 2px solid var(--line);
+            background: var(--panel);
+            color: var(--accent-2);
+        }
+
+        .qr-btn:hover {
+            color: #1a1206;
+            background: var(--accent-2);
+            border-color: var(--accent-2);
+        }
+
+        /* QR CODE MODAL */
+        .qr-modal .modal-content {
+            color: var(--ink);
+            background: var(--panel);
+            border: 2px solid var(--accent-2);
+            border-radius: 4px;
+            box-shadow: 6px 6px 0 #00000070;
+        }
+
+        .qr-modal .modal-header {
+            background: var(--panel-2);
+            border-bottom: 2px solid var(--line);
+            padding: 18px 20px;
+        }
+
+        .qr-modal .modal-title {
+            color: var(--accent-2);
+            font-family: "Press Start 2P", monospace;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .qr-modal .btn-close {
+            filter: none;
+            opacity: 0.7;
+        }
+
+        .qr-modal .btn-close:hover {
+            opacity: 1;
+        }
+
+        .qr-modal .modal-body {
+            background: var(--panel);
+            padding: 25px 20px;
+        }
+
+        #qrProjectTitle {
+            color: var(--ink);
+            font-family: "Press Start 2P", monospace;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .qr-image-wrap {
+            display: inline-block;
+            padding: 14px;
+            background: #ffffff;
+            border: 3px solid var(--accent-2);
+            box-shadow: 4px 4px 0 #00000070;
+        }
+
+        .qr-image {
+            display: block;
+            width: 220px;
+            height: 220px;
+            max-width: 100%;
+        }
+
+        .qr-project-url {
+            display: inline-block;
+            overflow-wrap: anywhere;
+            color: var(--accent-2);
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .qr-project-url:hover {
+            color: var(--ink);
+            text-decoration: underline;
+        }
+
         @media (max-width: 575.98px) {
             .projects-hero {
                 padding: 45px 15px;
@@ -329,10 +420,7 @@
                 <article class="card project-card">
 
                     <div class="project-image">
-                        <div class="project-placeholder">
-                            <i class="bi bi-code-slash"></i>
-                            <span>Bento Layout</span>
-                        </div>
+                        <img src="Uploads/bento.png" alt="Bento Layout Preview" class="img-fluid w-100 h-100">
                     </div>
 
                     <div class="card-body d-flex flex-column">
@@ -346,10 +434,19 @@
                             through a clean layout and responsive design.
                         </p>
 
-                        <a href="https://renel-199.github.io/WebDev/Activity1/projects.html"
-                            class="pixel-btn project-btn mt-auto" target="_blank" rel="noopener noreferrer">
-                            VIEW PROJECT <i class="bi bi-box-arrow-up-right"></i>
-                        </a>
+                        <div class="d-flex gap-2 mt-auto">
+                            <a href="https://renel-199.github.io/WebDev/Activity1/projects.html"
+                                class="pixel-btn project-btn flex-grow-1" target="_blank" rel="noopener noreferrer">
+                                VIEW PROJECT <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+
+                            <button type="button" class="pixel-btn qr-btn" data-bs-toggle="modal"
+                                data-bs-target="#qrModal" data-project-title="Activity 1: Bento Layout"
+                                data-project-url="https://renel-199.github.io/WebDev/Activity1/projects.html"
+                                aria-label="Show QR code for Activity 1">
+                                <i class="bi bi-qr-code-scan"></i>
+                            </button>
+                        </div>
 
                         <div class="project-footer">
                             <i class="bi bi-tools"></i> HTML · CSS · BOOTSTRAP
@@ -366,10 +463,7 @@
                 <article class="card project-card">
 
                     <div class="project-image">
-                        <div class="project-placeholder">
-                            <i class="bi bi-filetype-json"></i>
-                            <span>JSON WEBSITE</span>
-                        </div>
+                        <img src="Uploads/TS.png" alt="Taylor Swift Song Archive Preview" class="img-fluid w-100 h-100">
                     </div>
 
                     <div class="card-body d-flex flex-column">
@@ -383,10 +477,19 @@
                             songs using an external JSON file and Bootstrap.
                         </p>
 
-                        <a href="https://renel-199.github.io/WebDev/Activity2/" class="pixel-btn project-btn mt-auto"
-                            target="_blank" rel="noopener noreferrer">
-                            VIEW PROJECT <i class="bi bi-box-arrow-up-right"></i>
-                        </a>
+                        <div class="d-flex gap-2 mt-auto">
+                            <a href="https://renel-199.github.io/WebDev/Activity2/"
+                                class="pixel-btn project-btn flex-grow-1" target="_blank" rel="noopener noreferrer">
+                                VIEW PROJECT <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+
+                            <button type="button" class="pixel-btn qr-btn" data-bs-toggle="modal"
+                                data-bs-target="#qrModal" data-project-title="Activity 2: Taylor Swift Song Archive"
+                                data-project-url="https://renel-199.github.io/WebDev/Activity2/"
+                                aria-label="Show QR code for Activity 2">
+                                <i class="bi bi-qr-code-scan"></i>
+                            </button>
+                        </div>
 
                         <div class="project-footer">
                             <i class="bi bi-tools"></i> HTML · BOOTSTRAP · JSON
@@ -397,15 +500,12 @@
             </div>
 
 
-                        <div class="col-12 col-md-6 col-xl-4 project-item" data-category="web">
+            <div class="col-12 col-md-6 col-xl-4 project-item" data-category="web">
 
                 <article class="card project-card">
 
                     <div class="project-image">
-                        <div class="project-placeholder">
-                            <i class="bi bi-filetype-json"></i>
-                            <span>JSON WEBSITE</span>
-                        </div>
+                        <img src="Uploads/SV.png" alt="Stardew Valley Wiki Preview" class="img-fluid w-100 h-100">
                     </div>
 
                     <div class="card-body d-flex flex-column">
@@ -416,13 +516,22 @@
 
                         <p>
                             A Stardew Valley-inspired website featuring my favorite
-                            characters and items using an external JSON file and Bootstrap.
+                            characters and items using an API and Bootstrap.
                         </p>
 
-                        <a href="https://renel-199.github.io/WebDev/Midterms/" class="pixel-btn project-btn mt-auto"
-                            target="_blank" rel="noopener noreferrer">
-                            VIEW PROJECT <i class="bi bi-box-arrow-up-right"></i>
-                        </a>
+                        <div class="d-flex gap-2 mt-auto">
+                            <a href="https://renel-199.github.io/WebDev/Midterms/"
+                                class="pixel-btn project-btn flex-grow-1" target="_blank" rel="noopener noreferrer">
+                                VIEW PROJECT <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+
+                            <button type="button" class="pixel-btn qr-btn" data-bs-toggle="modal"
+                                data-bs-target="#qrModal" data-project-title="Activity 3: Stardew Valley Wiki"
+                                data-project-url="https://renel-199.github.io/WebDev/Midterms/"
+                                aria-label="Show QR code for Activity 3">
+                                <i class="bi bi-qr-code-scan"></i>
+                            </button>
+                        </div>
 
                         <div class="project-footer">
                             <i class="bi bi-tools"></i> HTML · BOOTSTRAP · API
@@ -432,11 +541,39 @@
                 </article>
             </div>
 
+        </div>
 
-
-
+        <p id="emptyMessage" class="empty-message text-center py-4 d-none">
+            No activities found in this category yet.
+        </p>
 
     </main>
+
+
+    <!-- QR CODE MODAL -->
+    <div class="modal fade" id="qrModal" tabindex="-1" aria-labelledby="qrModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content qr-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="qrModalTitle">SCAN TO VIEW PROJECT</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body text-center py-4">
+                    <p id="qrProjectTitle" class="mb-3"></p>
+
+                    <div class="qr-image-wrap mb-3">
+                        <img id="qrImage" class="qr-image" src="" alt="QR code for this project">
+                    </div>
+
+                    <p class="small-text mb-2">SCAN THIS CODE WITH YOUR PHONE</p>
+                    <a id="qrProjectLink" class="qr-project-url" href="#" target="_blank" rel="noopener noreferrer">Open
+                        project link</a>
+                </div>
+            </div>
+        </div>
+    </div>
 
 
     <!-- FOOTER -->
@@ -453,6 +590,34 @@
     <!-- BOOTSTRAP -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
+    <!-- QR CODE API -->
+    <script>
+        const qrModal = document.getElementById("qrModal");
+
+        qrModal.addEventListener("show.bs.modal", event => {
+            const button = event.relatedTarget;
+            const projectTitle = button.dataset.projectTitle;
+            const projectUrl = button.dataset.projectUrl;
+
+            const qrImage = document.getElementById("qrImage");
+            const qrProjectTitle = document.getElementById("qrProjectTitle");
+            const qrProjectLink = document.getElementById("qrProjectLink");
+
+            const qrApiUrl = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&format=png&data="
+                + encodeURIComponent(projectUrl);
+
+            qrProjectTitle.textContent = projectTitle;
+            qrImage.src = qrApiUrl;
+            qrImage.alt = "QR code for " + projectTitle;
+            qrProjectLink.href = projectUrl;
+            qrProjectLink.textContent = projectUrl;
+        });
+
+        qrModal.addEventListener("hidden.bs.modal", () => {
+            document.getElementById("qrImage").src = "";
+        });
+    </script>
+
     <!-- CATEGORY FILTER -->
     <script>
         const filterButtons = document.querySelectorAll(".filter-btn");
@@ -464,22 +629,14 @@
                 const filter = button.dataset.filter;
                 let visibleCount = 0;
 
-                filterButtons.forEach(item => {
-                    item.classList.remove("active");
-                });
-
+                filterButtons.forEach(item => item.classList.remove("active"));
                 button.classList.add("active");
 
                 projectItems.forEach(project => {
-                    const matches =
-                        filter === "all" ||
-                        project.dataset.category === filter;
-
+                    const matches = filter === "all" || project.dataset.category === filter;
                     project.classList.toggle("d-none", !matches);
 
-                    if (matches) {
-                        visibleCount++;
-                    }
+                    if (matches) visibleCount++;
                 });
 
                 emptyMessage.classList.toggle("d-none", visibleCount > 0);

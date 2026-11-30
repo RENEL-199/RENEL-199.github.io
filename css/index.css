@@ -10,6 +10,8 @@
   --line: #c97b3a;
 }
 
+
+
 * { box-sizing: border-box; }
 
 body {
@@ -19,6 +21,22 @@ body {
   background: var(--bg);
   color: var(--ink);
   image-rendering: pixelated;
+}
+
+html {
+  min-height: 100%;
+  overflow-y: auto;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.hero {
+  min-height: calc(100vh - 90px);
+  height: auto;
 }
 
 img { image-rendering: pixelated; }
@@ -123,6 +141,7 @@ img { image-rendering: pixelated; }
   background: transparent;
   text-decoration: none;
   transition: transform 0.2s ease;
+    width: 100%;
 }
 
 .menu-btn img {
